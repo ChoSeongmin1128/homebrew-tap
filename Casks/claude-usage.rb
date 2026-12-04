@@ -1,6 +1,6 @@
 cask "claude-usage" do
-  version "2.10.11"
-  sha256 "c9d07f61a3aacd907bf87dadd8c56ec28af483a9f099e4b497773fa86c673b78"
+  version "2.12.0"
+  sha256 "3e1cca589aa7a648b0392e3f563d4ded03d238c84d078c04365feefa7db95566"
 
   url "https://github.com/ChoSeongmin1128/claude-usage/releases/download/v#{version}/ClaudeUsage.dmg"
   name "ClaudeUsage"
