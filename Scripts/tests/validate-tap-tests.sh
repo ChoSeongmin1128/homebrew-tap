@@ -8,7 +8,8 @@ BIN="${TEST_ROOT}/bin"
 FIXTURE="${TEST_ROOT}/tap"
 TRACE="${TEST_ROOT}/brew.log"
 
-cleanup() {
+cleanup()
+{
   local exit_code=$?
   rm -rf "${TEST_ROOT}"
   exit "${exit_code}"
@@ -26,7 +27,8 @@ mkdir -p "${BIN}" "${FIXTURE}/Casks" "${FIXTURE}/Formula"
 cp "${ROOT_DIR}/Scripts/tests/fixtures/brew" "${BIN}/brew"
 chmod +x "${BIN}/brew"
 
-run_validator() {
+run_validator()
+{
   env \
     "PATH=${BIN}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
     "TAP_TEST_TRACE=${TRACE}" \
@@ -44,10 +46,10 @@ done
 
 : >"${FIXTURE}/Formula/first-app.rb"
 if env \
-   "PATH=${BIN}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
-   "TAP_TEST_TRACE=${TRACE}" \
-   "TAP_TEST_ROOT=${FIXTURE}" \
-   "${ROOT_DIR}/Scripts/validate-tap.sh" >/dev/null 2>&1
+  "PATH=${BIN}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
+  "TAP_TEST_TRACE=${TRACE}" \
+  "TAP_TEST_ROOT=${FIXTURE}" \
+  "${ROOT_DIR}/Scripts/validate-tap.sh" >/dev/null 2>&1
 then
   echo "duplicate package tokens must fail" >&2
   exit 1
@@ -56,10 +58,10 @@ rm "${FIXTURE}/Formula/first-app.rb"
 
 ln -s "${FIXTURE}/Casks/first-app.rb" "${FIXTURE}/Casks/linked-app.rb"
 if env \
-   "PATH=${BIN}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
-   "TAP_TEST_TRACE=${TRACE}" \
-   "TAP_TEST_ROOT=${FIXTURE}" \
-   "${ROOT_DIR}/Scripts/validate-tap.sh" >/dev/null 2>&1
+  "PATH=${BIN}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
+  "TAP_TEST_TRACE=${TRACE}" \
+  "TAP_TEST_ROOT=${FIXTURE}" \
+  "${ROOT_DIR}/Scripts/validate-tap.sh" >/dev/null 2>&1
 then
   echo "symlink package files must fail" >&2
   exit 1
@@ -69,10 +71,10 @@ rm "${FIXTURE}/Casks/linked-app.rb"
 mv "${FIXTURE}/Formula" "${FIXTURE}/Formula.real"
 ln -s "${FIXTURE}/Formula.real" "${FIXTURE}/Formula"
 if env \
-   "PATH=${BIN}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
-   "TAP_TEST_TRACE=${TRACE}" \
-   "TAP_TEST_ROOT=${FIXTURE}" \
-   "${ROOT_DIR}/Scripts/validate-tap.sh" >/dev/null 2>&1
+  "PATH=${BIN}:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
+  "TAP_TEST_TRACE=${TRACE}" \
+  "TAP_TEST_ROOT=${FIXTURE}" \
+  "${ROOT_DIR}/Scripts/validate-tap.sh" >/dev/null 2>&1
 then
   echo "symlink package directories must fail" >&2
   exit 1

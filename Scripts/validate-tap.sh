@@ -4,7 +4,8 @@ set -euo pipefail
 
 TAP="${HOMEBREW_TAP:-choseongmin1128/tap}"
 
-die() {
+die()
+{
   echo "error: $*" >&2
   exit 1
 }
