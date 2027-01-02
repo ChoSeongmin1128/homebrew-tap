@@ -1,6 +1,6 @@
 cask "nonstop" do
-  version "0.1.4"
-  sha256 "1c23bef4fadf3657b6f9c390e24af96ea8595d6a08d08b18a80fe2e9319a9465"
+  version "0.1.5"
+  sha256 "677a1243885ef5251c6c2ab3abb1790240c34b89ba0958f931386230625ebede"
 
   url "https://github.com/ChoSeongmin1128/nonstop/releases/download/v#{version}/Nonstop-#{version}.dmg"
   name "Nonstop"
